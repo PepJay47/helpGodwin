@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# PDFs — large binary files, not needed in the repo
+*.pdf
+
+# Python cache
+__pycache__/
+*.pyc
