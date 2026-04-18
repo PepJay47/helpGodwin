@@ -539,6 +539,185 @@ def q2024_9f():
 
 
 # ============================================================
+# FILE HANDLING – PRACTICE QUESTION 1
+# Write a program to write three lines of text to a file called
+# "notes.txt", then read the file back and print each line.
+# ============================================================
+
+# OCR PSEUDOCODE – WRITING:
+#   myFile = openWrite("notes.txt")
+#   myFile.writeLine("Line one")
+#   myFile.writeLine("Line two")
+#   myFile.writeLine("Line three")
+#   myFile.close()
+#
+# OCR PSEUDOCODE – READING:
+#   myFile = openRead("notes.txt")
+#   print(myFile.readLine())
+#   print(myFile.readLine())
+#   print(myFile.readLine())
+#   myFile.close()
+
+def fh_write_then_read():
+    # --- WRITE ---
+    myFile = open("notes.txt", "w")   # "w" = write mode, creates the file if it doesn't exist
+    myFile.write("Line one\n")        # \n moves to the next line (like pressing Enter)
+    myFile.write("Line two\n")
+    myFile.write("Line three\n")
+    myFile.close()                    # always close the file when you are done with it
+
+    # --- READ ---
+    myFile = open("notes.txt", "r")   # "r" = read mode
+    print(myFile.readline())          # reads one line at a time
+    print(myFile.readline())
+    print(myFile.readline())
+    myFile.close()
+
+# fh_write_then_read()   # <-- uncomment to run
+
+
+# ============================================================
+# FILE HANDLING – PRACTICE QUESTION 2
+# Write a procedure that takes a filename and prints every line
+# in that file, reading until the end of the file.
+# (In the exam you may be told to use a loop to read all lines.)
+# ============================================================
+
+# OCR PSEUDOCODE:
+#   procedure printAllLines(filename)
+#       myFile = openRead(filename)
+#       line = myFile.readLine()
+#       while line != ""
+#           print(line)
+#           line = myFile.readLine()
+#       endwhile
+#       myFile.close()
+#   endprocedure
+
+def printAllLines(filename):
+    myFile = open(filename, "r")
+    line = myFile.readline()          # read the first line before the loop starts
+
+    while line != "":                 # an empty string means we have reached the end of the file
+        print(line, end="")           # end="" stops Python adding an extra blank line
+        line = myFile.readline()      # read the next line ready for the next pass of the loop
+
+    myFile.close()
+
+# Example (run fh_write_then_read() first to create the file):
+# printAllLines("notes.txt")
+
+
+# ============================================================
+# FILE HANDLING – PRACTICE QUESTION 3
+# Write a procedure that takes a list of names and saves each
+# name on its own line in a file called "names.txt".
+# Then write a function that reads the file and returns the names
+# as a list.
+# ============================================================
+
+# OCR PSEUDOCODE – SAVING:
+#   procedure saveNames(names)
+#       myFile = openWrite("names.txt")
+#       for i = 0 to names.length - 1
+#           myFile.writeLine(names[i])
+#       next i
+#       myFile.close()
+#   endprocedure
+#
+# OCR PSEUDOCODE – LOADING:
+#   function loadNames()
+#       names = []
+#       myFile = openRead("names.txt")
+#       line = myFile.readLine()
+#       while line != ""
+#           names = names + [line]
+#           line = myFile.readLine()
+#       endwhile
+#       myFile.close()
+#       return names
+#   endfunction
+
+def saveNames(names):
+    myFile = open("names.txt", "w")
+    for i in range(len(names)):       # go through every name in the list
+        myFile.write(names[i] + "\n") # write the name then move to the next line
+    myFile.close()
+
+def loadNames():
+    names = []                        # start with an empty list
+    myFile = open("names.txt", "r")
+    line = myFile.readline()
+
+    while line != "":
+        names.append(line.strip())    # .strip() removes the \n at the end of each line
+        line = myFile.readline()
+
+    myFile.close()
+    return names                      # send the list back
+
+# Example:
+# saveNames(["Ali", "Eve", "Ling", "Nina"])
+# print(loadNames())    # should print ['Ali', 'Eve', 'Ling', 'Nina']
+
+
+# ============================================================
+# FILE HANDLING – PRACTICE QUESTION 4
+# Write a program that asks the user to enter scores one at a
+# time (enter -1 to stop), saves them to "scores.txt", then
+# reads the file back and prints the highest score.
+# ============================================================
+
+# OCR PSEUDOCODE – WRITING:
+#   myFile = openWrite("scores.txt")
+#   score = int(input("Enter a score (-1 to stop):"))
+#   while score != -1
+#       myFile.writeLine(str(score))
+#       score = int(input("Enter a score (-1 to stop):"))
+#   endwhile
+#   myFile.close()
+#
+# OCR PSEUDOCODE – FINDING THE HIGHEST:
+#   myFile = openRead("scores.txt")
+#   highest = 0
+#   line = myFile.readLine()
+#   while line != ""
+#       if int(line) > highest then
+#           highest = int(line)
+#       endif
+#       line = myFile.readLine()
+#   endwhile
+#   myFile.close()
+#   print("Highest score: " + str(highest))
+
+def fh_scores():
+    # --- WRITE scores to file ---
+    myFile = open("scores.txt", "w")
+    score = int(input("Enter a score (-1 to stop): "))
+
+    while score != -1:
+        myFile.write(str(score) + "\n")   # save the score as text on its own line
+        score = int(input("Enter a score (-1 to stop): "))
+
+    myFile.close()
+
+    # --- READ back and find the highest ---
+    myFile = open("scores.txt", "r")
+    highest = 0
+    line = myFile.readline()
+
+    while line != "":
+        if int(line) > highest:           # convert the text back to a number to compare
+            highest = int(line)
+        line = myFile.readline()
+
+    myFile.close()
+    print("Highest score:", highest)
+
+# fh_scores()    # <-- uncomment to run
+
+
+# ============================================================
 # END OF FILE
 # ============================================================
 # Quick reference – OCR Pseudocode cheat sheet:
