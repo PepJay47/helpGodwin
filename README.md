@@ -1,6 +1,6 @@
 # OCR GCSE Computer Science — Past Paper Coding Answers
 
-Worked answers to every coding question from the OCR GCSE Computer Science Paper 2 (J277/02) past papers for **2022, 2023 and 2024**.
+Answers to every coding question from the OCR GCSE Computer Science Paper 2 past papers for **2022, 2023 and 2024**.
 
 ---
 
@@ -23,8 +23,8 @@ Open `ocr_gcse_answers.py` in any Python editor (IDLE, Thonny, VS Code).
 Each question has:
 - The **question** written out as a comment at the top
 - **OCR pseudocode** — this is what you would write in the exam
-- **Working Python code** — the same logic in real Python you can run
-- **Step-by-step comments** explaining each line
+- **Working Python code** — the same answer in Python that you can actually run
+- **Comments on every line** explaining what it does and why
 
 To run a function, find it in the file and remove the `#` from the call at the bottom of that section. For example:
 
@@ -41,7 +41,7 @@ To run a function, find it in the file and remove the `#` from the call at the b
 |---|---|---|
 | Q1(b) | Increment a variable by one | 1 |
 | Q4(c) | Input n numbers, calculate total & average | 6 |
-| Q5(b)(i) | Validate a hotel booking (names, room type, nights) | 5 |
+| Q5(b)(i) | Check a hotel booking is valid (names, room type, nights) | 5 |
 | Q5(c)(i) | Function `newPrice(nights, room)` | 4 |
 | Q5(c)(ii) | Call `newPrice()` for Premium room, 5 nights | 3 |
 | Q5(e) | Car park charges loop (electric/non-electric) | 6 |
@@ -59,7 +59,7 @@ To run a function, find it in the file and remove the `#` from the call at the b
 | Question | Topic | Marks |
 |---|---|---|
 | Q6(b) | Concatenate two strings | 3 |
-| Q8(b) | Function `moveCharacter(direction, position)` with boundary clamping | 6 |
+| Q8(b) | Function `moveCharacter(direction, position)` — keeps character inside the screen | 6 |
 | Q9(a)(ii) | Linear search function on an array | 4 |
 | Q9(c)(i) | Validate a high jump height (range check) | 4 |
 | Q9(f) | Find the winning team from repeated input | 6 |

@@ -132,7 +132,7 @@ def newPrice(nights, room):
         price = nights * 60     # £60 per night for basic
     else:
         price = nights * 80     # £80 per night for premium
-    return price                # send the calculated price back to the caller
+    return price                # send the calculated price back
 
 
 # ============================================================
@@ -335,7 +335,7 @@ def q2023_6f_ii():
     ]
 
     dateInput    = input("Enter a date (DD/MM/YYYY): ")
-    totalSeconds = 0    # accumulator starts at zero
+    totalSeconds = 0    # total starts at zero
 
     # Check every row in the array
     for i in range(len(arrayEvents)):
@@ -403,11 +403,11 @@ def moveCharacter(direction, position):
     else:
         position = position + 5     # move right = increase position
 
-    # Clamp: can't go below 1 (left wall)
+    # If the position went below 1 (off the left edge), set it back to 1
     if position < 1:
         position = 1
 
-    # Clamp: can't go above 512 (right wall)
+    # If the position went above 512 (off the right edge), set it back to 512
     if position > 512:
         position = 512
 
